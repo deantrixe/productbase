@@ -112,6 +112,41 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
               </div>
             );
 
+          case "table":
+            return (
+              <figure
+                key={i}
+                className="my-2"
+                style={{
+                  marginLeft:
+                    "calc((100% - max(100%, min(960px, 100vw - 3rem))) / 2)",
+                  marginRight:
+                    "calc((100% - max(100%, min(960px, 100vw - 3rem))) / 2)",
+                }}
+              >
+                {block.title && (
+                  <figcaption className="mb-3 font-sans text-xs font-medium uppercase tracking-[0.15em] text-text-muted">
+                    {block.title}
+                  </figcaption>
+                )}
+                <div className="divide-y divide-border border border-border">
+                  {block.rows.map((row, j) => (
+                    <div
+                      key={j}
+                      className="grid grid-cols-1 md:grid-cols-[220px_1fr]"
+                    >
+                      <div className="border-b border-border bg-bg-soft px-5 py-4 font-sans text-xs font-medium uppercase tracking-[0.12em] text-text-muted md:border-b-0 md:border-r">
+                        {row.label}
+                      </div>
+                      <div className="whitespace-pre-line px-5 py-4 font-serif text-[16px] leading-[1.65] text-text md:text-[17px]">
+                        {row.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </figure>
+            );
+
           default:
             return null;
         }
